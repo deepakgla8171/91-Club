@@ -7,7 +7,8 @@ const app = express();
 const server = http.createServer(app);
 const io = socketIo(server, {
     cors: {
-
+        origin: "*",
+        methods: ["GET", "POST"]
     }
 });
 
@@ -15,11 +16,7 @@ app.use(cors());
 app.use(express.static('public'));
 
 // Game state
-let currentMode = 30;
-let timer = 30;
-let timerInterval = null;
-let history = [];
-let clients = new Set();
+
 
 // Color mapping function
 function getColor(number) {
