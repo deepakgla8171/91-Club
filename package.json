@@ -1,8 +1,6 @@
 {
     "name": "91club-realtime",
-    "version": "1.0.0",
-    "description": "Real-time prediction engine for 91 Club",
-    "main": "server.js",
+
 
     "dependencies": {
         "express": "^4.18.2",
