@@ -12,7 +12,8 @@ const io = socketIo(server, {
     }
 });
 
-
+app.use(cors());
+app.use(express.static('public'));
 
 // Game state
 let currentMode = 30;
