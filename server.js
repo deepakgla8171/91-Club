@@ -22,9 +22,7 @@ app.use(express.static('public'));
 // Color mapping function
 
 // Size mapping function
-function getSize(number) {
-    return number >= 5 ? 'Big' : 'Small';
-}
+
 
 
 }
