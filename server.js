@@ -23,10 +23,10 @@ let history = [];
 let clients = new Set();
 
 // Color mapping function
-function getColor(number) {
-    if (number === 0 || number === 5) return 'Violet';
-    if ([1, 3, 7, 9].includes(number)) return 'Red';
-    return 'Green';
+
+if (number === 0 || number === 5) return 'Violet';
+if ([1, 3, 7, 9].includes(number)) return 'Red';
+return 'Green';
 }
 
 // Size mapping function
