@@ -24,9 +24,7 @@ let clients = new Set();
 
 // Color mapping function
 
-if (number === 0 || number === 5) return 'Violet';
-if ([1, 3, 7, 9].includes(number)) return 'Red';
-return 'Green';
+
 }
 
 // Size mapping function
