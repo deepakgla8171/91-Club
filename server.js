@@ -24,9 +24,7 @@ app.use(express.static('public'));
 
 }
 
-// Size mapping function
-function getSize(number) {
-    return number >= 5 ? 'Big' : 'Small';
+
 }
 
 // Generate random result
