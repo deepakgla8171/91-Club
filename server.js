@@ -42,7 +42,10 @@ function generateRandomResult() {
 function generateAIPrediction() {
     if (history.length < 3) {
         return {
-
+            color: 'Green',
+            size: 'Big',
+            number: 5,
+            confidence: 70,
             pattern: 'Insufficient data - Starting soon',
             details: {
                 colorConfidence: 70,
