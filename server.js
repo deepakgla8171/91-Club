@@ -30,12 +30,8 @@ app.use(express.static('public'));
 // Generate random result
 function generateRandomResult() {
     const number = Math.floor(Math.random() * 10);
-    return {
-        number: number,
-        color: getColor(number),
-        size: getSize(number),
-        timestamp: Date.now()
-    };
+
+};
 }
 
 // Advanced AI Prediction Algorithm
