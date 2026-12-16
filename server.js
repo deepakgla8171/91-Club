@@ -46,141 +46,137 @@ function generateAIPrediction() {
             size: 'Big',
             number: 5,
             confidence: 70,
-            pattern: 'Insufficient data - Starting soon',
-            details: {
-                colorConfidence: 70,
-                sizeConfidence: 70,
-                numberConfidence: 70
-            }
-        };
-    }
 
-    // Get last results
-    const last10 = history.slice(-10);
-    const last5 = history.slice(-5);
-
-    // COLOR PREDICTION
-    const colorCount = { Green: 0, Violet: 0, Red: 0 };
-    for (let i = 0; i < last10.length; i++) {
-        colorCount[last10[i].color]++;
-    }
-
-    let predColor = 'Green';
-    let colorConfidence = 0;
-
-    // Check for streak
-    const lastColor = last10[last10.length - 1].color;
-    let streakCount = 0;
-    for (let i = last10.length - 1; i >= 0; i--) {
-        if (last10[i].color === lastColor) {
-            streakCount++;
-        } else {
-            break;
-        }
-    }
-
-    if (streakCount >= 3) {
-        // Streak of 3 or more - change color
-        const oppositeColors = ['Green', 'Violet', 'Red'].filter(function(c) {
-            return c !== lastColor;
-        });
-        predColor = oppositeColors[Math.floor(Math.random() * oppositeColors.length)];
-        colorConfidence = 65;
-    } else {
-        // Pick most frequent color
-        let maxCount = 0;
-        for (var color in colorCount) {
-            if (colorCount[color] > maxCount) {
-                maxCount = colorCount[color];
-                predColor = color;
-                colorConfidence = 60 + (maxCount * 5);
-            }
-        }
-    }
-
-    // SIZE PREDICTION
-    const sizeCount = { Big: 0, Small: 0 };
-    for (let i = 0; i < last10.length; i++) {
-        sizeCount[last10[i].size]++;
-    }
-
-    let predSize = sizeCount.Big >= sizeCount.Small ? 'Big' : 'Small';
-    let sizeConfidence = 60 + Math.abs(sizeCount.Big - sizeCount.Small) * 2;
-
-    // Pattern check
-    const last3Sizes = [];
-    for (let i = last10.length - 3; i < last10.length; i++) {
-        if (last10[i]) last3Sizes.push(last10[i].size);
-    }
-
-    if (last3Sizes.length === 3) {
-        if (last3Sizes[0] === 'Small' && last3Sizes[1] === 'Small' && last3Sizes[2] === 'Small') {
-            predSize = 'Big';
-            sizeConfidence = 75;
-        } else if (last3Sizes[0] === 'Big' && last3Sizes[1] === 'Big' && last3Sizes[2] === 'Big') {
-            predSize = 'Small';
-            sizeConfidence = 75;
-        }
-    }
-
-    // NUMBER PREDICTION
-    const numberCount = {};
-    for (let i = 0; i < last10.length; i++) {
-        const num = last10[i].number;
-        numberCount[num] = (numberCount[num] || 0) + 1;
-    }
-
-    let predNumber = 5;
-    let maxNumCount = 0;
-    for (var num in numberCount) {
-        if (numberCount[num] > maxNumCount) {
-            maxNumCount = numberCount[num];
-            predNumber = parseInt(num);
-        }
-    }
-
-    // Adjust based on color prediction
-    if (predColor === 'Red' && predNumber < 5) predNumber += 5;
-    if (predColor === 'Green' && predNumber > 5) predNumber = Math.max(0, predNumber - 3);
-    if (predColor === 'Violet') {
-        if (predNumber === 0) predNumber = 5;
-        else if (predNumber === 5) predNumber = 0;
-    }
-
-    predNumber = Math.max(0, Math.min(9, predNumber));
-
-    // Calculate number confidence
-    let numberConfidence = 50 + (maxNumCount * 5);
-
-    // Overall confidence
-    const overallConfidence = Math.min(88, Math.floor((colorConfidence + sizeConfidence + numberConfidence) / 3));
-
-    // Pattern detection for UI
-    let pattern = '';
-    if (streakCount >= 3) {
-        pattern = '⚠️ ' + lastColor + ' streak of ' + (streakCount + 1) + ', possible change';
-    } else if (colorCount.Green > 5) {
-        pattern = '📊 Green dominance detected';
-    } else if (colorCount.Violet > 5) {
-        pattern = '📊 Violet dominance detected';
-    } else if (colorCount.Red > 5) {
-        pattern = '📊 Red dominance detected';
-    } else {
-        pattern = '📈 Following recent trends';
-    }
-
-    return {
-        color: predColor,
-        size: predSize,
-        number: predNumber,
-        confidence: overallConfidence,
-        pattern: pattern,
-        details: {
-            colorConfidence: Math.floor(colorConfidence),
-            sizeConfidence: Math.floor(sizeConfidence),
-            numberConfidence: Math.floor(numberConfidence)
         }
     };
+}
+
+// Get last results
+const last10 = history.slice(-10);
+const last5 = history.slice(-5);
+
+// COLOR PREDICTION
+const colorCount = { Green: 0, Violet: 0, Red: 0 };
+for (let i = 0; i < last10.length; i++) {
+    colorCount[last10[i].color]++;
+}
+
+let predColor = 'Green';
+let colorConfidence = 0;
+
+// Check for streak
+const lastColor = last10[last10.length - 1].color;
+let streakCount = 0;
+for (let i = last10.length - 1; i >= 0; i--) {
+    if (last10[i].color === lastColor) {
+        streakCount++;
+    } else {
+        break;
+    }
+}
+
+if (streakCount >= 3) {
+    // Streak of 3 or more - change color
+    const oppositeColors = ['Green', 'Violet', 'Red'].filter(function(c) {
+        return c !== lastColor;
+    });
+    predColor = oppositeColors[Math.floor(Math.random() * oppositeColors.length)];
+    colorConfidence = 65;
+} else {
+    // Pick most frequent color
+    let maxCount = 0;
+    for (var color in colorCount) {
+        if (colorCount[color] > maxCount) {
+            maxCount = colorCount[color];
+            predColor = color;
+            colorConfidence = 60 + (maxCount * 5);
+        }
+    }
+}
+
+// SIZE PREDICTION
+const sizeCount = { Big: 0, Small: 0 };
+for (let i = 0; i < last10.length; i++) {
+    sizeCount[last10[i].size]++;
+}
+
+let predSize = sizeCount.Big >= sizeCount.Small ? 'Big' : 'Small';
+let sizeConfidence = 60 + Math.abs(sizeCount.Big - sizeCount.Small) * 2;
+
+// Pattern check
+const last3Sizes = [];
+for (let i = last10.length - 3; i < last10.length; i++) {
+    if (last10[i]) last3Sizes.push(last10[i].size);
+}
+
+if (last3Sizes.length === 3) {
+    if (last3Sizes[0] === 'Small' && last3Sizes[1] === 'Small' && last3Sizes[2] === 'Small') {
+        predSize = 'Big';
+        sizeConfidence = 75;
+    } else if (last3Sizes[0] === 'Big' && last3Sizes[1] === 'Big' && last3Sizes[2] === 'Big') {
+        predSize = 'Small';
+        sizeConfidence = 75;
+    }
+}
+
+// NUMBER PREDICTION
+const numberCount = {};
+for (let i = 0; i < last10.length; i++) {
+    const num = last10[i].number;
+    numberCount[num] = (numberCount[num] || 0) + 1;
+}
+
+let predNumber = 5;
+let maxNumCount = 0;
+for (var num in numberCount) {
+    if (numberCount[num] > maxNumCount) {
+        maxNumCount = numberCount[num];
+        predNumber = parseInt(num);
+    }
+}
+
+// Adjust based on color prediction
+if (predColor === 'Red' && predNumber < 5) predNumber += 5;
+if (predColor === 'Green' && predNumber > 5) predNumber = Math.max(0, predNumber - 3);
+if (predColor === 'Violet') {
+    if (predNumber === 0) predNumber = 5;
+    else if (predNumber === 5) predNumber = 0;
+}
+
+predNumber = Math.max(0, Math.min(9, predNumber));
+
+// Calculate number confidence
+let numberConfidence = 50 + (maxNumCount * 5);
+
+// Overall confidence
+const overallConfidence = Math.min(88, Math.floor((colorConfidence + sizeConfidence + numberConfidence) / 3));
+
+// Pattern detection for UI
+let pattern = '';
+if (streakCount >= 3) {
+    pattern = '⚠️ ' + lastColor + ' streak of ' + (streakCount + 1) + ', possible change';
+} else if (colorCount.Green > 5) {
+    pattern = '📊 Green dominance detected';
+} else if (colorCount.Violet > 5) {
+    pattern = '📊 Violet dominance detected';
+} else if (colorCount.Red > 5) {
+    pattern = '📊 Red dominance detected';
+} else {
+    pattern = '📈 Following recent trends';
+}
+
+return {
+    color: predColor,
+    size: predSize,
+    number: predNumber,
+    confidence: overallConfidence,
+    pattern: pattern,
+    details: {
+        colorConfidence: Math.floor(colorConfidence),
+        sizeConfidence: Math.floor(sizeConfidence),
+        numberConfidence: Math.floor(numberConfidence)
+    }
+};
 }
 
 // Generate period number
