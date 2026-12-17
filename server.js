@@ -48,7 +48,9 @@ function generateAIPrediction() {
             confidence: 70,
             pattern: 'Insufficient data - Starting soon',
             details: {
-
+                colorConfidence: 70,
+                sizeConfidence: 70,
+                numberConfidence: 70
             }
         };
     }
