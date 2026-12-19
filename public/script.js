@@ -3,11 +3,7 @@ const socket = io();
 
 // DOM Elements
 const connStatus = document.getElementById('connStatus');
-const periodEl = document.getElementById('period');
-const timerEl = document.getElementById('timer');
-const confidenceEl = document.getElementById('confidence');
-const predColorEl = document.getElementById('predColor');
-const predSizeEl = document.getElementById('predSize');
+
 const predNumberEl = document.getElementById('predNumber');
 const patternNote = document.getElementById('patternNote');
 const historyList = document.getElementById('historyList');
