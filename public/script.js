@@ -70,7 +70,9 @@ socket.on('game_result', (data) => {
     else if (data.result.color === 'Violet') colorStyle = '#bf40ff';
     else colorStyle = '#ff3355';
 
-
+    resultColorSpan.textContent = data.result.color;
+    resultColorSpan.style.background = `${colorStyle}30`;
+    resultColorSpan.style.color = colorStyle;
 
     // Update period
     periodEl.textContent = data.period;
