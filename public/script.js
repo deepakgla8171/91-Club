@@ -58,6 +58,12 @@ socket.on('initial_data', (data) => {
 socket.on('game_result', (data) => {
     console.log('Game result:', data);
 
+    // Update last result display
+    const lastResultDiv = document.getElementById('lastResult');
+    const resultNumber = lastResultDiv.querySelector('.result-number');
+    const resultColorSpan = lastResultDiv.querySelector('.result-color');
+
+    resultNumber.textContent = data.result.number;
 
     let colorStyle = '';
     if (data.result.color === 'Green') colorStyle = '#00ff88';
