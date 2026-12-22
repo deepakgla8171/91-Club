@@ -423,6 +423,10 @@ body {
     font-size: 13px;
 }
 
+.history-number {
+    font-weight: bold;
+}
+
 .history-color {
     padding: 2px 8px;
     border-radius: 12px;
